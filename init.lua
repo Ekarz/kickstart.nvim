@@ -1147,9 +1147,6 @@ require('lazy').setup({
       })
     end,
   },
-  {
-    'nvim-treesitter/nvim-treesitter-context',
-  },
 
   {
     'mfussenegger/nvim-dap',
