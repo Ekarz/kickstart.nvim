@@ -1,5 +1,5 @@
 return {
-  'sindrets/diffview.nvim',
+  'dlyongemallo/diffview-plus.nvim',
   config = function()
     local _diffview = require 'diffview'
     _diffview.setup {
