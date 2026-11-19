@@ -229,6 +229,12 @@ function _G.short_tabline()
         kind = 'Diff'
       end
     end
+    local reviewer = package.loaded['gitlab.reviewer']
+    if reviewer and reviewer.tabid == vim.api.nvim_list_tabpages()[tab] then
+      local info = require('gitlab.state').INFO
+      local iid = info and info.web_url and info.web_url:match '/merge_requests/(%d+)'
+      kind = iid and ('MR !' .. iid) or 'MR'
+    end
     local name = vim.api.nvim_buf_get_name(bufs[vim.fn.tabpagewinnr(tab)])
     local file = name:match 'Diffview%a*Panel$' and '' or vim.fn.fnamemodify(name, ':t')
     local label = kind and (file ~= '' and kind .. ': ' .. file or kind) or (file ~= '' and file or '[No Name]')
