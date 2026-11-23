@@ -46,7 +46,7 @@ return {
     discussion_tree = { draft_mode = true }, -- comments pile up as a pending review; publish with glP
     -- Reuse glab's stored token instead of a .gitlab.nvim file / GITLAB_TOKEN
     auth_provider = function()
-      local host = 'gitlab.com' -- or a self-hosted host
+      local host = vim.env.GITLAB_HOST or 'gitlab.com'
       local out = vim.system({ 'glab', 'config', 'get', 'token', '--host', host }, { text = true }):wait()
       local token = vim.trim(out.stdout or '')
       if out.code ~= 0 or token == '' then

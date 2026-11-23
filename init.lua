@@ -367,7 +367,10 @@ require('lazy').setup({
     'ruifm/gitlinker.nvim',
     dependencies = 'nvim-lua/plenary.nvim',
     config = function()
-      require('gitlinker').setup()
+      local host = vim.env.GITLAB_HOST
+      require('gitlinker').setup {
+        callbacks = host and { [host] = require('gitlinker.hosts').get_gitlab_type_url },
+      }
     end,
   },
 

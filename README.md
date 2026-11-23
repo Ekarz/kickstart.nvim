@@ -116,6 +116,19 @@ examples of adding popularly requested plugins.
 > [!NOTE]
 > For more information about a particular plugin check its repository's documentation.
 
+#### Self-hosted GitLab
+
+`gitlab.nvim` and `gitlinker.nvim` read the GitLab host from `GITLAB_HOST`
+(default: `gitlab.com`).
+Set it outside this repo so it never gets committed, e.g. in `~/.zshenv`:
+
+```sh
+export GITLAB_HOST=gitlab.example.com
+```
+
+`glab` reads the same variable, and `gitlab.nvim` reuses `glab`'s token for that
+host (`glab auth login --hostname $GITLAB_HOST`).
+
 
 ### Getting Started
 
