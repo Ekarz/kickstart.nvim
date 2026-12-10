@@ -567,6 +567,24 @@ require('lazy').setup({
       vim.keymap.set('n', '<leader>sn', function()
         builtin.find_files { cwd = vim.fn.stdpath 'config' }
       end, { desc = '[S]earch [N]eovim files' })
+
+      -- Pick a .qf file under /tmp and load it as the quickfix list
+      vim.keymap.set('n', '<leader>sq', function()
+        builtin.find_files {
+          cwd = '/tmp',
+          prompt_title = 'Quickfix files (/tmp)',
+          find_command = { 'rg', '--files', '--no-messages', '-g', '*.qf' },
+          attach_mappings = function(prompt_bufnr)
+            require('telescope.actions').select_default:replace(function()
+              local entry = require('telescope.actions.state').get_selected_entry()
+              require('telescope.actions').close(prompt_bufnr)
+              vim.cmd('cfile ' .. vim.fn.fnameescape(entry.path))
+              vim.cmd 'copen'
+            end)
+            return true
+          end,
+        }
+      end, { desc = '[S]earch [Q]uickfix files' })
     end,
   },
 
