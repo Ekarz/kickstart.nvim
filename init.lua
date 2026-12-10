@@ -1015,6 +1015,8 @@ require('lazy').setup({
               ['@attribute'] = { fg = colors.teal },
               ['@variable.parameter'] = { fg = colors.pink },
               ['@module'] = { fg = colors.rosewater },
+              ['@string.documentation.python'] = { fg = colors.teal },
+              ['@lsp.typemod.string.documentation.python'] = { fg = colors.teal },
             }
           end,
         },
