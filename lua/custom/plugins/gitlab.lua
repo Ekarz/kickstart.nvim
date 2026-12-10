@@ -40,6 +40,16 @@ return {
     git.has_changes = function(file)
       return has_changes(top(file))
     end
+    -- ponytail: monkeypatch for an upstream bug: clear_data() loops the `dependencies` map with ipairs,
+    -- so nothing is cleared when switching MR; stale MR_REVISIONS then send the previous MR's SHAs
+    -- with new comments (400 "line_code can't be blank"). Remove once upstream's FIXME is fixed.
+    local state = require 'gitlab.state'
+    state.clear_data = function()
+      state.INFO = nil
+      for _, dep in pairs(state.dependencies) do
+        state[dep.state] = nil
+      end
+    end
   end,
   ---@type GitlabSettings
   opts = {
